@@ -136,6 +136,8 @@
               sed -i -e '/hookimpl/d' rpython/conftest.py
 
               sed -i -e 's,raise ImportError,pass;,' rpython/rlib/rsre/rsre_constants.py
+
+              patch -p1 < ${./pypy/static_rtimer.patch}
             '';
 
             # https://github.com/pypy/pypy/blob/main/rpython/translator/goal/translate.py
