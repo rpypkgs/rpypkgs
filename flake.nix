@@ -103,7 +103,9 @@
             buildInputs = builtins.concatLists [
               (attrs.buildInputs or [])
               ([ libffi ])
-              (pkgs.lib.optionals pkgs.stdenv.isDarwin (with pkgs; [ libunwind Security ]))
+              (pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin (with pkgs; [
+                libunwind Security
+              ]))
             ];
             stdenv = if staticLink then pkgs.pkgsStatic.stdenv else pkgs.stdenv;
           in stdenv.mkDerivation (attrs // {
